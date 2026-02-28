@@ -1,0 +1,65 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Edit Profile</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="full_name" class="form-control" value="{{ profile.full_name }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" value="{{ profile.email }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" name="phone" class="form-control" value="{{ profile.phone }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Location</label>
+                        <input type="text" name="location" class="form-control" value="{{ profile.location }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Skills</label>
+                        <textarea name="skills" class="form-control" rows="3" required>{{ profile.skills }}</textarea>
+                        <small class="text-muted">Enter skills separated by commas</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Experience</label>
+                        <textarea name="experience" class="form-control" rows="4" required>{{ profile.experience }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Education</label>
+                        <textarea name="education" class="form-control" rows="4" required>{{ profile.education }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Resume</label>
+                        {% if profile.resume_file %}
+                        <p>Current: <a href="{{ profile.resume_file.url }}" target="_blank">View Resume</a></p>
+                        {% endif %}
+                        <input type="file" name="resume_file" class="form-control" accept=".pdf,.doc,.docx">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

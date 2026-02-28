@@ -1,0 +1,156 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+{% if user_type == 'seeker' %}
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Profile</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Name:</strong> {{ profile.full_name }}</p>
+                    <p><strong>Email:</strong> {{ profile.email }}</p>
+                    <p><strong>Phone:</strong> {{ profile.phone }}</p>
+                    <p><strong>Location:</strong> {{ profile.location }}</p>
+                    <a href="{% url 'seeker_profile' %}" class="btn btn-primary">Edit Profile</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>My Applications</h5>
+                </div>
+                <div class="card-body">
+                    <p>Total Applications: {{ applications.count }}</p>
+                    <a href="{% url 'my_applications' %}" class="btn btn-info">View Applications</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Upcoming Interviews</h5>
+                </div>
+                <div class="card-body">
+                    {% for interview in interviews %}
+                        {% if interview.status != 'Completed' %}
+                            <div class="mb-2">
+                                <strong>{{ interview.application.job.title }}</strong><br>
+                                {{ interview.scheduled_date|date:"M d, Y H:i" }}
+                            </div>
+                        {% endif %}
+                    {% empty %}
+                        <p>No upcoming interviews</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Job Alerts</h5>
+                </div>
+                <div class="card-body">
+                    {% for alert in job_alerts %}
+                        <div class="mb-2">
+                            <strong>{{ alert.keywords }}</strong> - {{ alert.location }} ({{ alert.frequency }})
+                        </div>
+                    {% empty %}
+                        <p>No job alerts set</p>
+                    {% endfor %}
+                    <a href="{% url 'create_job_alert' %}" class="btn btn-success">Create Job Alert</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% else %}
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Company Profile</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Company:</strong> {{ profile.company_name }}</p>
+                    <p><strong>Location:</strong> {{ profile.location }}</p>
+                    <a href="{% url 'employer_profile' %}" class="btn btn-primary">Edit Profile</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>My Jobs</h5>
+                </div>
+                <div class="card-body">
+                    <p>Total Jobs Posted: {{ jobs.count }}</p>
+                    <a href="{% url 'post_job' %}" class="btn btn-success">Post New Job</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Applications</h5>
+                </div>
+                <div class="card-body">
+                    <p>Total Applications: {{ applications.count }}</p>
+                    <a href="{% url 'employer_applications' %}" class="btn btn-info">View Applications</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Applications</h5>
+                </div>
+                <div class="card-body">
+                    {% for app in applications|slice:":5" %}
+                        <div class="mb-2">
+                            <strong>{{ app.seeker.full_name }}</strong> - {{ app.job.title }}<br>
+                            Status: {{ app.status }}
+                        </div>
+                    {% empty %}
+                        <p>No applications yet</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Upcoming Interviews</h5>
+                </div>
+                <div class="card-body">
+                    {% for interview in interviews %}
+                        {% if interview.status != 'Completed' %}
+                            <div class="mb-2">
+                                <strong>{{ interview.application.seeker.full_name }}</strong> - {{ interview.application.job.title }}<br>
+                                {{ interview.scheduled_date|date:"M d, Y H:i" }}
+                            </div>
+                        {% endif %}
+                    {% empty %}
+                        <p>No upcoming interviews</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

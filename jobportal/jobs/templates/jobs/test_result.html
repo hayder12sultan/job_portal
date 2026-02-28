@@ -1,0 +1,33 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3>Test Result</h3>
+            </div>
+            <div class="card-body text-center">
+                <h1 class="display-1">{{ score }}%</h1>
+                <p class="lead">Your score for "{{ test.title }}"</p>
+                
+                {% if score >= 70 %}
+                <div class="alert alert-success">
+                    Great job! You performed well on this assessment.
+                </div>
+                {% elif score >= 50 %}
+                <div class="alert alert-warning">
+                    Good attempt! Consider reviewing the material to improve your score.
+                </div>
+                {% else %}
+                <div class="alert alert-danger">
+                    Keep practicing! You can retake the test to improve your score.
+                </div>
+                {% endif %}
+                
+                <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

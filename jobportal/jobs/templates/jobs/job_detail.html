@@ -1,0 +1,79 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>{{ job.title }}</h3>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ job.employer.company_name }}</h5>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <p><strong>Location:</strong> {{ job.location }}</p>
+                        <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Salary Range:</strong> ${{ job.salary_min }} - ${{ job.salary_max }}</p>
+                        <p><strong>Posted:</strong> {{ job.posted_date|date:"M d, Y" }}</p>
+                        <p><strong>Deadline:</strong> {{ job.deadline|date:"M d, Y" }}</p>
+                    </div>
+                </div>
+                
+                <h5 class="mt-4">Job Description</h5>
+                <p>{{ job.description|linebreaks }}</p>
+                
+                <h5 class="mt-4">Requirements</h5>
+                <p>{{ job.requirements|linebreaks }}</p>
+                
+                {% if user.is_authenticated %}
+                    {% if user_type == 'employer' %}
+                        <div class="alert alert-warning">
+                            Employers cannot apply for jobs. Switch to a job seeker account to apply.
+                        </div>
+                    {% else %}
+                        {% if has_applied %}
+                            <div class="alert alert-info">You have already applied for this job.</div>
+                        {% else %}
+                            <a href="{% url 'apply_job' job.id %}" class="btn btn-success">Apply Now</a>
+                        {% endif %}
+                    {% endif %}
+                {% else %}
+                    <p>Please <a href="{% url 'login' %}">login</a> to apply for this job.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Company Information</h5>
+            </div>
+            <div class="card-body">
+                {% if job.employer.logo %}
+                    <img src="{{ job.employer.logo.url }}" class="img-fluid mb-3" alt="Company Logo">
+                {% endif %}
+                <p>{{ job.employer.company_description|truncatewords:50 }}</p>
+                <p><strong>Website:</strong> <a href="{{ job.employer.website }}" target="_blank">{{ job.employer.website }}</a></p>
+            </div>
+        </div>
+        
+        {% if tests %}
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Skill Assessments</h5>
+            </div>
+            <div class="card-body">
+                <p>Take these tests to improve your chances:</p>
+                {% for test in tests %}
+                    <a href="{% url 'take_test' test.id %}" class="btn btn-outline-primary btn-sm mb-2">{{ test.title }}</a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

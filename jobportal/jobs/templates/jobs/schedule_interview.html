@@ -1,0 +1,41 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3>Schedule Interview</h3>
+                <h5 class="text-muted">{{ application.seeker.full_name }} for {{ application.job.title }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Scheduled Date & Time</label>
+                        <input type="datetime-local" name="scheduled_date" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Meeting Link</label>
+                        <input type="url" name="meeting_link" class="form-control" placeholder="https://meet.google.com/..." required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Notes (Optional)</label>
+                        <textarea name="notes" class="form-control" rows="4" placeholder="Add any additional instructions or notes for the candidate..."></textarea>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <strong>Note:</strong> An email notification will be sent to the candidate with the interview details.
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Schedule Interview</button>
+                    <a href="{% url 'employer_applications' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

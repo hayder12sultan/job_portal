@@ -1,0 +1,53 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<h2>My Applications</h2>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        {% for application in applications %}
+        <div class="card mb-3">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5>{{ application.job.title }} at {{ application.job.employer.company_name }}</h5>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <span class="badge {% if application.status == 'Applied' %}bg-secondary{% elif application.status == 'Reviewed' %}bg-info{% elif application.status == 'Shortlisted' %}bg-success{% elif application.status == 'Rejected' %}bg-danger{% endif %}">
+                            {{ application.status }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Applied Date:</strong> {{ application.applied_date|date:"M d, Y" }}</p>
+                        <p><strong>Job Location:</strong> {{ application.job.location }}</p>
+                        <p><strong>Job Type:</strong> {{ application.job.job_type }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Salary Range:</strong> ${{ application.job.salary_min }} - ${{ application.job.salary_max }}</p>
+                        {% if application.interview %}
+                        <div class="alert alert-success">
+                            <strong>Interview Scheduled:</strong><br>
+                            {{ application.interview.scheduled_date|date:"F d, Y H:i" }}<br>
+                            <a href="{{ application.interview.meeting_link }}" target="_blank">Join Meeting</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <h6 class="mt-3">Your Cover Letter:</h6>
+                <p>{{ application.cover_letter|truncatewords:50 }}</p>
+                
+                <a href="{% url 'job_detail' application.job.id %}" class="btn btn-sm btn-primary">View Job</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>You haven't applied for any jobs yet.</p>
+        <a href="{% url 'job_list' %}" class="btn btn-primary">Browse Jobs</a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

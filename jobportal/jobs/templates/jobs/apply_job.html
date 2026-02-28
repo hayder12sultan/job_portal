@@ -1,0 +1,33 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Apply for: {{ job.title }}</h3>
+                <h5 class="text-muted">{{ job.employer.company_name }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Cover Letter</label>
+                        <textarea name="cover_letter" class="form-control" rows="8" required 
+                            placeholder="Explain why you're a good fit for this position..."></textarea>
+                        <small class="text-muted">Highlight your relevant skills and experience</small>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <strong>Note:</strong> Your profile and resume will be shared with the employer.
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Submit Application</button>
+                    <a href="{% url 'job_detail' job.id %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
